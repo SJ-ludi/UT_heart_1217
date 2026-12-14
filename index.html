@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>하트포유 사용성평가 참여 안내</title>
+<!-- 하트포유 사용성평가(2026.12.17~12.23) 학생·보호자·센터 태블릿용 안내 페이지. 스쿨포유 UT_school_1026 틀을 고친 것.
+     개발 대화: claude.ai KEDI 프로젝트, 2026-12-14 '하트포유 사용성평가 시트 정리' 대화 (링크 확인 필요) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F5; --panel:#FFFFFF; --ink:#1D2320; --muted:#5D6762; --line:#D7DCD8;
+  --main:#0F6B5F; --main-soft:#E2F1EE; --ctr:#8A4FB0; --ctr-soft:#F2EAF8; --warn:#9A5B00; --warn-soft:#FFF4DE;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#161A18; --panel:#1F2421; --ink:#E9EEEB; --muted:#A3ADA8; --line:#38403C;
+  --main:#5CC8B6; --main-soft:#1E3631; --ctr:#C9A2E6; --ctr-soft:#2E2338; --warn:#F2C26B; --warn-soft:#3A2F1A; } }
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:17px;line-height:1.55;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 20px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.day{flex:0 0 auto;min-width:76px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 12px;cursor:pointer;text-align:center}
+.day b{display:block;font-size:18px}
+.day span{font-size:14px;color:var(--muted)}
+.day[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day[aria-selected="true"] span{color:inherit}
+.day.today b::after{content:" 오늘";font-size:12px;font-weight:600;color:var(--main)}
+.day[aria-selected="true"].today b::after{color:inherit}
+.slot{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.slot.now{border:2px solid var(--main)}
+.slot.past{opacity:.6}
+.slot h2{font-size:22px;margin:0 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--main-soft);color:var(--main)}
+.tag.ctr{background:var(--ctr-soft);color:var(--ctr)}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.who{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left}
+.who:hover{border-color:var(--ink)}
+.who b{display:block;font-size:22px;letter-spacing:1px}
+.who span{font-size:14px;color:var(--muted)}
+.who.ctr{border-color:var(--ctr-soft);background:var(--ctr-soft)}
+.empty{color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:20px;text-align:center}
+.back{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:15px;margin-bottom:18px}
+.me{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.me .when{font-size:16px;color:var(--muted);margin:0}
+.me .nm{font-size:40px;font-weight:700;letter-spacing:2px;margin:2px 0 6px;line-height:1.2}
+.me .ct{margin:0;font-size:16px}
+.check{font-size:15px;color:var(--warn);background:var(--warn-soft);border-radius:10px;padding:10px 14px;margin:14px 0 0}
+.steps{display:grid;gap:12px}
+.step{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px 20px;min-height:84px}
+.step:hover{border-color:var(--main)}
+.step .no{flex:0 0 52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;background:var(--main-soft);color:var(--main)}
+.step .tx b{display:block;font-size:22px}
+.step .tx span{font-size:15px;color:var(--muted)}
+.step[aria-disabled="true"]{opacity:.55;cursor:not-allowed;border-style:dashed}
+.step.info{cursor:default;background:transparent;border-style:dashed}
+.step.info .no{background:#ececec;color:var(--muted)}
+.step.info:hover{border-color:var(--line)}
+.prep{background:var(--warn-soft);border:2px solid var(--warn);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.prep h3{margin:0 0 10px;font-size:20px;color:var(--warn)}
+.prep ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.prep li{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;background:var(--panel);border-radius:12px;padding:10px 14px}
+.prep li .ic{font-size:24px;line-height:1}
+.help{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px}
+.help h3{margin:0 0 8px;font-size:16px}
+.help ul{margin:0;padding-left:20px}
+.help li{margin:4px 0}
+.help + .help{margin-top:12px}
+.flow{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.flow dt{font-weight:700;color:var(--ctr)}
+.flow dd{margin:0}
+.lock{max-width:420px;margin:12vh auto 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.lock h1{font-size:22px}
+.lock p{color:var(--muted);margin:6px 0 16px}
+.lock form{display:flex;gap:8px}
+.lock input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.lock button{border:0;border-radius:10px;padding:10px 16px;background:var(--main);color:#fff;font-weight:700;cursor:pointer}
+.lock .err{color:var(--warn);font-size:15px;margin:10px 0 0;min-height:1.4em}
+footer{margin-top:28px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between}
+@media (max-width:480px){ .me .nm{font-size:34px} .step .tx b{font-size:20px} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite"><p class="lead" style="margin-top:20vh;text-align:center">여는 중…</p></main>
+<script>
+/* 일정 데이터는 아래 SEALED에 암호화돼 있고, 링크의 #k= 열쇠로만 열림. 데이터가 바뀌면 build.py로 다시 만들어 깃헙에 올림(A안) */
+const VERSION = "v1.3";
+const UPDATED = "2026-12-14";
+const SEALED = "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";
+const ITER = 20000;
+const STORE = "hfy_k";
+
+const app = document.getElementById("app");
+const DAYS = [["2026-12-17","12/17","목"],["2026-12-18","12/18","금"],["2026-12-19","12/19","토"],["2026-12-20","12/20","일"],["2026-12-21","12/21","월"],["2026-12-22","12/22","화"],["2026-12-23","12/23","수"]];
+let CFG = null, DATA = [], KEY = "", selDay = null;
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function pad(n){return String(n).padStart(2,"0")}
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function nowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+function toMin(t){const[a,b]=String(t).split(":").map(Number);return a*60+(b||0)}
+function md(date){const d=DAYS.find(x=>x[0]===date);return d?d[1]:date}
+function isUrl(u){return /^https?:\/\//i.test(String(u||"").trim())}
+function foot(){return `<footer><span>KEDI 원격수업 콘텐츠 사용성평가 · 하트포유</span><span>${VERSION} · ${UPDATED}</span></footer>`}
+
+/* ---------- 열쇠·복호화 ---------- */
+function parseHash(){
+  const h=decodeURIComponent(location.hash.replace(/^#/,""));
+  const m=h.match(/^k=([^/]+)(?:\/(.*))?$/);
+  return m?{key:m[1],id:m[2]||""}:{key:"",id:h};
+}
+function b64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function unseal(key){
+  const raw=b64(SEALED), salt=raw.slice(0,16), iv=raw.slice(16,28), ct=raw.slice(28);
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(key),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv},k,ct);
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function memo(k){try{if(k)localStorage.setItem(STORE,k);return localStorage.getItem(STORE)||""}catch(e){return ""}}
+function forget(){try{localStorage.removeItem(STORE)}catch(e){}}
+function go(id){location.hash="k="+encodeURIComponent(KEY)+(id?"/"+id:"")}
+
+function lock(msg){
+  app.innerHTML=`<section class="lock"><h1>하트포유 사용성평가 참여 안내</h1>
+  <p>안내 문자로 받은 링크를 눌러서 들어와 주세요. 비밀번호를 알고 있다면 아래에 입력해도 됩니다.</p>
+  <form id="lf"><input id="lk" type="password" autocomplete="off" aria-label="비밀번호" placeholder="비밀번호"><button>열기</button></form>
+  <p class="err" role="alert">${msg||""}</p></section>${foot()}`;
+  document.getElementById("lf").onsubmit=async e=>{e.preventDefault();const v=document.getElementById("lk").value.trim();if(v) await open(v,true)};
+}
+async function open(key,typed){
+  try{
+    CFG=await unseal(key); KEY=key; DATA=CFG.data||[]; memo(key);
+    const p=parseHash();
+    if(!p.key) go(p.id); else route();
+    return true;
+  }catch(e){
+    if(!typed) forget();
+    lock(typed?"비밀번호가 맞지 않습니다. 다시 확인해 주세요.":"");
+    return false;
+  }
+}
+
+/* ---------- 첫 화면: 날짜 → 시간 → 이름(또는 태블릿) ---------- */
+function defaultDay(){
+  const t=todayStr();
+  if(DAYS.some(d=>d[0]===t)) return t;
+  if(t<DAYS[0][0]) return DAYS[0][0];
+  return DAYS[DAYS.length-1][0];
+}
+function home(){
+  if(!selDay) selDay=defaultDay();
+  const t=todayStr(), m=nowMin();
+  const tabs=DAYS.map(([d,label,dow])=>{
+    const rs=DATA.filter(r=>r.date===d);
+    const ctr=rs.some(r=>r.type==="center"), n=rs.filter(r=>r.type!=="center").length;
+    const sub=ctr?(n?`센터 · ${n}명`:"센터"):`${n}명`;
+    return `<button class="day ${d===t?"today":""}" role="tab" aria-selected="${d===selDay}" data-d="${d}"><b>${label}</b><span>${dow} · ${sub}</span></button>`;
+  }).join("");
+  const rows=DATA.filter(r=>r.date===selDay);
+  const times=[...new Set(rows.map(r=>r.time))].sort((a,b)=>toMin(a)-toMin(b));
+  let body="";
+  if(!times.length){ body=`<p class="empty">이 날은 예정된 평가가 없습니다.</p>`; }
+  else body=times.map(tm=>{
+    const rs=rows.filter(r=>r.time===tm);
+    const dur=Math.max(...rs.map(r=>r.dur||60));
+    const st=toMin(tm), today=selDay===t;
+    const now=today && m>=st-20 && m<st+dur, past=(selDay<t)||(today && m>=st+dur);
+    const ctr=rs.some(r=>r.type==="center");
+    const btns=rs.map(r=>r.type==="center"
+      ? `<button class="who ctr" data-id="${esc(r.id)}"><b>${esc(r.name)}</b><span>${esc(r.grade?r.grade+" · ":"")}센터 대면</span></button>`
+      : `<button class="who" data-id="${esc(r.id)}"><b>${esc(r.name)}</b><span>${esc(r.grade)}</span></button>`).join("");
+    const label=ctr?`<span class="tag ctr">국립정신건강센터</span>`:`<span class="tag">온라인</span>`;
+    return `<section class="slot ${now?"now":""} ${past?"past":""}"><h2>${esc(tm)} ${label} ${now?'<span class="tag">지금 입장</span>':""}</h2><div class="names">${btns}</div></section>`;
+  }).join("");
+  app.innerHTML=`<h1>${esc(CFG.title||"하트포유 사용성평가 참여 안내")}</h1>
+  <p class="lead">날짜를 고르고, 시간 아래에서 학생 이름(센터는 태블릿 글자)을 누르세요. 이름 가운데 글자는 *로 가렸습니다.</p>
+  <div class="days" role="tablist" aria-label="날짜">${tabs}</div>${body}${foot()}`;
+  app.querySelectorAll(".day").forEach(b=>b.onclick=()=>{selDay=b.dataset.d;home()});
+  const sd=app.querySelector('.day[aria-selected="true"]'); if(sd){const box=sd.parentElement;box.scrollLeft=sd.offsetLeft-box.offsetLeft-8}
+  app.querySelectorAll(".who").forEach(b=>b.onclick=()=>go(b.dataset.id));
+}
+
+/* ---------- 세션 화면 ---------- */
+function step(no,title,sub,url){
+  return isUrl(url)
+    ? `<a class="step" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span class="no">${no}</span><span class="tx"><b>${title}</b><span>${sub}</span></span></a>`
+    : `<a class="step" aria-disabled="true"><span class="no">${no}</span><span class="tx"><b>${title}</b><span>링크 준비 중입니다. 시작 전에 다시 열어 주세요.</span></span></a>`;
+}
+function info(no,title,sub){
+  return `<div class="step info"><span class="no">${no}</span><span class="tx"><b>${title}</b><span>${sub}</span></span></div>`;
+}
+function consentUrl(id){
+  if(!isUrl(CFG.pre)) return "";
+  return CFG.preEntry ? CFG.pre+"?usp=pp_url&"+CFG.preEntry+"="+encodeURIComponent(id) : CFG.pre;
+}
+function postUrl(r){
+  const u=r.post||CFG.post; if(!isUrl(u)) return "";
+  return CFG.postEntry ? u+"?usp=pp_url&"+CFG.postEntry+"="+encodeURIComponent(r.id) : u;
+}
+function header(r,place){
+  return `<button class="back" id="bk">← 시간표로</button>
+  <section class="me">
+    <p class="when">${md(r.date)}(${esc(r.dow)}) ${esc(r.time)} · ${place}</p>
+    <p class="nm">${esc(r.name)} <span style="font-size:20px;font-weight:500;letter-spacing:0">${esc(r.grade)}</span></p>
+    <p class="check">${r.type==="center"?"선생님이 알려 준 태블릿 글자와 같은지 확인해 주세요.":"날짜·시간·이름이 맞는지 확인해 주세요. 다르면 다시 시간표로 돌아가세요."}</p>
+  </section>`;
+}
+function detailOnline(r){
+  return `${header(r,"온라인(Zoom)")}
+  <section class="prep" aria-label="시작 전 준비">
+    <h3>시작 전에 준비해 주세요</h3>
+    <ul>
+      <li><span class="ic">🔌</span>사용하는 기기에 충전기를 꽂아 주세요</li>
+      <li><span class="ic">🎧</span>이어폰이 있으면 준비해 주세요</li>
+      <li><span class="ic">🤫</span>조용하고 편안한 곳에서 참여해 주세요</li>
+    </ul>
+  </section>
+  <div class="steps">
+    ${step(1,"동의서","진행자가 안내하면 보호자와 함께 작성해 주세요.",consentUrl(r.id))}
+    ${step(2,"강의 보기","진행자가 안내하면 눌러 주세요.",r.content)}
+    ${step(3,"사후 설문","강의가 끝나고 진행자가 안내하면 눌러 주세요.",postUrl(r))}
+    ${info(4,"인터뷰","진행자 선생님과 짧게 이야기를 나눠요. 누르지 않아도 돼요.")}
+  </div>
+  <div class="help"><h3>이렇게 진행돼요 (약 1시간)</h3>
+    <ul><li>Zoom에 들어오면 진행자가 인사하고 진행 방법을 알려 드려요.</li>
+    <li>오늘은 학생을 평가하는 게 아니라, 수업이 잘 만들어졌는지 보는 자리예요.</li>
+    <li>동의서·강의 보기·사후 설문은 진행자가 안내할 때 하나씩 누르면 됩니다. 버튼을 누르면 새 탭(창)으로 열려요.</li>
+    <li>답하기 어려운 질문은 넘어가도 괜찮아요. 힘들거나 쉬고 싶으면 언제든 말해 주세요.</li>
+    <li>버튼이 안 눌리거나 화면이 안 열리면, 안내 문자를 보낸 번호로 연락해 주세요.</li></ul>
+  </div>`;
+}
+function detailCenter(r){
+  return `${header(r,"국립정신건강센터")}
+  <div class="steps">
+    ${step(1,"강의 보기","선생님이 안내하면 눌러 주세요. 이어폰을 꽂고 들어요.",r.content)}
+    ${step(2,"사후 설문","강의가 끝나고 선생님이 안내하면 눌러 주세요.",postUrl(r))}
+    ${info(3,"인터뷰","선생님이 부르면 다른 자리에서 짧게 이야기를 나눠요. 누르지 않아도 돼요.")}
+  </div>
+  <div class="help"><h3>오늘 순서</h3>
+    <dl class="flow">
+      <dt>10:00</dt><dd>안내</dd>
+      <dt>10:10</dt><dd>강의 보기</dd>
+      <dt>10:30</dt><dd>사후 설문</dd>
+      <dt>10:40</dt><dd>쉬는 시간</dd>
+      <dt>10:50</dt><dd>인터뷰 1차 (나머지 학생은 교실에서 수업)</dd>
+      <dt>11:10</dt><dd>인터뷰 2차</dd>
+    </dl>
+  </div>
+  <div class="help"><h3>화면에 문제가 생기면</h3>
+    <ul><li>영상이 저절로 시작되지 않으면 재생 버튼을 직접 눌러 주세요.</li>
+    <li>주소창에 '주의 요함'이 보여도 그대로 들으면 됩니다.</li>
+    <li>화면이 멈추면 새로고침을 눌러 주세요. 그래도 안 되면 손을 들어 선생님을 불러 주세요.</li>
+    <li>답하기 어려운 질문은 넘어가도 괜찮아요. 힘들면 언제든 말해 주세요.</li></ul>
+  </div>`;
+}
+function detail(id){
+  const r=DATA.find(x=>x.id===id);
+  if(!r){go("");return}
+  selDay=r.date;
+  app.innerHTML=(r.type==="center"?detailCenter(r):detailOnline(r))+foot();
+  document.getElementById("bk").onclick=()=>go("");
+}
+function route(keepScroll){
+  const p=parseHash();
+  if(p.key && p.key!==KEY){ open(p.key,false); return; }
+  if(!CFG) return;
+  if(p.id && DATA.some(r=>r.id===p.id)) detail(p.id); else home();
+  if(!keepScroll) window.scrollTo(0,0);
+}
+
+window.addEventListener("hashchange",()=>route());
+setInterval(()=>{if(CFG&&!parseHash().id)home()},60000);
+(async()=>{
+  const k=parseHash().key||memo("");
+  if(!k){lock("");return}
+  await open(k,false);
+})();
+</script>
+</body>
+</html>
